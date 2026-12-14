@@ -42,7 +42,7 @@ export function createApplication({db,sqlite,config,fetcher=fetch,now=()=>Date.n
  if(path==='/api/dispatch'&&method==='POST'&&result.ok&&config.pushToken){const data=await result.clone().json();if(data.id)sqlite.prepare("INSERT OR IGNORE INTO notification_outbox (id,task_id,next_at,updated_at) VALUES (?,?,?,?)").run(crypto.randomUUID(),data.id,now(),now());}
  if(path==='/api/dispatch'&&method==='GET'&&result.ok){const data=await result.json();for(const t of data.tasks)t.notification_status=config.pushToken?(sqlite.prepare('SELECT status FROM notification_outbox WHERE task_id=?').get(t.id)?.status||'not_queued'):'disabled';return J(data);}return result;}
  if(path==='/'&&method==='GET')return staticFile(session?'live.html':'auth.html');if(path==='/auth/login'&&method==='GET'){if(session)return new Response(null,{status:303,headers:{location:'/'}});return staticFile('auth.html');}
- if(method==='GET'&&/^\/(?:vendor\/[A-Za-z0-9_.-]+|style\.css|live\.css|live\.js|dispatch\.js|external\.js|auth\.js)$/.test(path))return staticFile(path.slice(1));return J({error:'ไม่พบหน้าที่ร้องขอ'},404);
+ if(method==='GET'&&/^\/(?:vendor\/[A-Za-z0-9_.-]+|style\.css|live\.css|live\.js|dispatch\.js|external\.css|external\.js|auth\.js)$/.test(path))return staticFile(path.slice(1));return J({error:'ไม่พบหน้าที่ร้องขอ'},404);
  }catch(e){if(e.status)return J({error:e.message},e.status);logger.error('request_failed',e.name||'Error');return J({error:'ระบบขัดข้อง กรุณาลองใหม่ภายหลัง'},500);}}
  return {app,currentSession,sessionCookie,challengeCookie,cleanup(){sqlite.prepare('DELETE FROM auth_sessions WHERE expires_at<=?').run(now());sqlite.prepare('DELETE FROM rate_limits WHERE expires_at<=?').run(now());}};
 }
