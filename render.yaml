@@ -1,0 +1,36 @@
+# Review the paid service and disk cost before creating this Blueprint.
+services:
+  - type: web
+    name: weluwan-patrol-line
+    runtime: node
+    region: singapore
+    plan: starter
+    buildCommand: npm ci --ignore-scripts && npm run check
+    startCommand: npm start
+    healthCheckPath: /healthz
+    numInstances: 1
+    disk:
+      name: weluwan-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: LINE_CHANNEL_ID
+        value: "2013164619"
+      - key: LINE_LIFF_ID
+        value: "2013164619-6ldoBcx2"
+      - key: DATA_DIR
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SETUP_CODE
+        generateValue: true
+      - key: SESSION_TTL_HOURS
+        value: "12"
+      - key: BACKUP_KEEP
+        value: "7"
+      - key: TRUST_PROXY
+        value: "true"
