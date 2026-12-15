@@ -1,7 +1,7 @@
 # Review the paid service and disk cost before creating this Blueprint.
 services:
   - type: web
-    name: weluwan-patrol-line
+    name: banhaet-investigation
     runtime: node
     region: singapore
     plan: starter
@@ -10,7 +10,7 @@ services:
     healthCheckPath: /healthz
     numInstances: 1
     disk:
-      name: weluwan-data
+      name: banhaet-data
       mountPath: /var/data
       sizeGB: 1
     envVars:
@@ -19,9 +19,9 @@ services:
       - key: NODE_ENV
         value: production
       - key: LINE_CHANNEL_ID
-        value: "2013164619"
+        value: "2013168585"
       - key: LINE_LIFF_ID
-        value: "2013164619-6ldoBcx2"
+        value: "2013168585-3IqK4sXL"
       - key: DATA_DIR
         value: /var/data
       - key: SESSION_SECRET

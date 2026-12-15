@@ -1,6 +1,7 @@
 'use strict';
 function rememberTask(){const q=new URL(location.href).searchParams;let id=q.get('task');if(!id&&q.get('liff.state'))id=new URL(q.get('liff.state'),location.origin).searchParams.get('task');if(id&&/^[0-9a-f-]{36}$/i.test(id))sessionStorage.setItem('weluwan-open-task',id);}
 rememberTask();
+(function(){const q=new URL(location.href).searchParams;let id=q.get('mission');if(!id&&q.get('liff.state')){try{id=new URL(q.get('liff.state'),location.origin).searchParams.get('mission');}catch{}}if(id&&/^[0-9a-f-]{36}$/i.test(id))sessionStorage.setItem('banhaet-open-mission',id);})();
 let context,sdk,loginBusy=false;
 const button=document.querySelector('#line-login'),status=document.querySelector('#auth-status');
 async function loadSdk(){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';s.onload=()=>resolve(window.liff);s.onerror=()=>reject(Error('โหลด LINE ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต'));document.head.append(s);});}

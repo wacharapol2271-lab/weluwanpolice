@@ -1,6 +1,6 @@
 {
-  "name": "weluwan-line-operations",
-  "version": "1.0.0",
+  "name": "banhaet-investigation",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "engines": {"node": ">=24.0.0 <25"},
